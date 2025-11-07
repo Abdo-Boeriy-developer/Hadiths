@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Breach in Progress</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00FF00;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 16px;
+            padding: 20px;
+            overflow: hidden;
+            height: 900px;
+        }
+
+        #console {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>System Breach in Progress...</h1>
+    <div id="console"></div>
+    <script>
+        const messages = [
+            "Initializing breach protocol...",
+            "Accessing system files...",
+            "جاري تهكير جهازك بالكامل...",
+            "جاري سحب الملفات والصور...",
+            "Uploading payload...",
+            "متخفش عبدو بيهزر معاك"
+        ];
+        const consoleDiv = document.getElementById("console");
+
+        function getRandomNumber() {
+            return Math.floor(Math.random() * 999).toString().padStart(1, "0");
+        }
+
+        function getRandomText() {
+            const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ###$$^8476098-00-8-098670123456789abcdefghijklmnopqrstuvwxyz";
+            let result = "";
+            const length = Math.floor(Math.random() * 15) + 10;
+            for (let i = 0; i < length; i++) {
+                result += characters.charAt(Math.floor(Math.random() * characters.length));
+            }
+            return result;
+        }
+
+        function logRandomData() {
+            const randomData = `${getRandomNumber()} ${getRandomNumber()} ${getRandomText()} ${getRandomNumber()}`
+            consoleDiv.textContent += randomData + "\\n";
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+
+        function displayMessage(index = 0) {
+            if (index < messages.length) {
+                consoleDiv.textContent += messages[index] + "\\";
+                consoleDiv.scrollTop = consoleDiv.scrollHeight;
+                setTimeout(() => displayMessage(index + 1), 2000);
+            } else {
+                setInterval(logRandomData, 100);
+            }
+        }
+
+        displayMessage();
+    </script>
+</body>
+
+</html>
